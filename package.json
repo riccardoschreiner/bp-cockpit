@@ -1,0 +1,45 @@
+{
+  "name": "bp-cockpit",
+  "version": "0.1.0",
+  "description": "Business Partner Cockpit \u2013 Pflegeantr\u00e4ge mit Freigabe-Workflow vor der Verbuchung nach SAP S/4HANA",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^1",
+    "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10",
+    "@sap/eslint-plugin-cds": "^4",
+    "eslint": "^10",
+    "jest": "^30"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "lint": "eslint .",
+    "test": "jest",
+    "verify": "npm run lint && npm test"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": "db.sqlite"
+          }
+        },
+        "[test]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": ":memory:"
+          }
+        }
+      }
+    }
+  }
+}
