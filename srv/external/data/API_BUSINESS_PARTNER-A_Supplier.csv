@@ -1,0 +1,13 @@
+Supplier;SupplierFullName;SupplierName;VATRegistration;PostingIsBlocked;PurchasingIsBlocked;CreationDate
+1000100;Niederrhein Metallbau Schulte GmbH;Niederrhein Metallbau Schulte GmbH;DE812345673;false;false;2019-03-14
+1000101;Müller Präzisionstechnik GmbH;Müller Präzisionstechnik GmbH;DE123456788;false;false;2017-08-02
+1000102;Mueller Praezisionstechnik GmbH;Mueller Praezisionstechnik GmbH;;false;false;2023-11-20
+1000103;Nordsee Verpackung AG Werk Bremerhaven;Nordsee Verpackung AG Werk Bremerhaven;DE204567898;false;false;2015-01-09
+1000104;NSV Nordsee Verpackungen;NSV Nordsee Verpackungen;DE204567898;false;false;2024-02-28
+1000105;Alpenfrost Logistik GmbH;Alpenfrost Logistik GmbH;ATU63124782;false;false;2020-06-30
+1000106;Van der Berg Fresh Produce B.V.;Van der Berg Fresh Produce B.V.;NL801234566B01;false;false;2021-04-12
+1000107;Kühlhaus Emscher GmbH & Co. KG;Kühlhaus Emscher GmbH & Co. KG;DE309876543;true;true;2012-10-01
+1000108;Sabine Krämer;Sabine Krämer;DE411223349;false;false;2022-09-05
+1000109;Lippe Agrar eG;Lippe Agrar eG;DE556677881;false;false;2018-05-22
+1000110;Westfalen Druck & Etikett GmbH;Westfalen Druck & Etikett GmbH;DE667788990;false;false;2016-12-11
+1000111;Hansen Elektro OHG;Hansen Elektro OHG;;false;false;2009-02-17

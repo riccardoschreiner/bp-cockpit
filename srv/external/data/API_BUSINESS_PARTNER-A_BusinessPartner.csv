@@ -1,0 +1,13 @@
+BusinessPartner;Supplier;BusinessPartnerGrouping;BusinessPartnerCategory;BusinessPartnerFullName;BusinessPartnerName;BusinessPartnerUUID;CorrespondenceLanguage;CreationDate;OrganizationBPName1;OrganizationBPName2;FirstName;LastName;SearchTerm1;IsNaturalPerson;BusinessPartnerIsBlocked
+1000100;1000100;0001;2;Niederrhein Metallbau Schulte GmbH;Niederrhein Metallbau Schulte GmbH;f8f1a85f-c305-5a3f-8a11-a35d20148418;DE;2019-03-14;Niederrhein Metallbau Schulte GmbH;;;;SCHULTE;;false
+1000101;1000101;0001;2;Müller Präzisionstechnik GmbH;Müller Präzisionstechnik GmbH;240a759f-7d47-5daf-a84b-39656bde8ae1;DE;2017-08-02;Müller Präzisionstechnik GmbH;;;;MUELLER;;false
+1000102;1000102;0001;2;Mueller Praezisionstechnik GmbH;Mueller Praezisionstechnik GmbH;4921e638-e03b-5386-bf2c-7823696424ba;DE;2023-11-20;Mueller Praezisionstechnik GmbH;;;;MUELLER;;false
+1000103;1000103;0001;2;Nordsee Verpackung AG Werk Bremerhaven;Nordsee Verpackung AG Werk Bremerhaven;d34945c2-86f3-50dd-8f29-44229d1dacfc;DE;2015-01-09;Nordsee Verpackung AG;Werk Bremerhaven;;;NORDSEE;;false
+1000104;1000104;0001;2;NSV Nordsee Verpackungen;NSV Nordsee Verpackungen;52ad0366-b0d8-5c8d-9b92-232786eb0c46;DE;2024-02-28;NSV Nordsee Verpackungen;;;;NSV;;false
+1000105;1000105;0001;2;Alpenfrost Logistik GmbH;Alpenfrost Logistik GmbH;a212965a-a028-5c99-93c1-032a51bfe1cf;DE;2020-06-30;Alpenfrost Logistik GmbH;;;;ALPENFROST;;false
+1000106;1000106;0001;2;Van der Berg Fresh Produce B.V.;Van der Berg Fresh Produce B.V.;de948950-4eec-52ed-ad7c-3886dc91857f;EN;2021-04-12;Van der Berg Fresh Produce B.V.;;;;VANDERBERG;;false
+1000107;1000107;0001;2;Kühlhaus Emscher GmbH & Co. KG;Kühlhaus Emscher GmbH & Co. KG;024ca3a8-845e-5310-a4f3-5c23efb6dd14;DE;2012-10-01;Kühlhaus Emscher GmbH & Co. KG;;;;KUEHLHAUS;;true
+1000108;1000108;0001;1;Sabine Krämer;Sabine Krämer;d0edba3c-9806-5352-8f59-b459aff7b15b;DE;2022-09-05;;;Sabine;Krämer;KRAEMER;X;false
+1000109;1000109;0001;2;Lippe Agrar eG;Lippe Agrar eG;4e6e7a9c-01ee-5053-98f4-9e96a8fe3d83;DE;2018-05-22;Lippe Agrar eG;;;;LIPPEAGRAR;;false
+1000110;1000110;0001;2;Westfalen Druck & Etikett GmbH;Westfalen Druck & Etikett GmbH;ee321b01-62b0-58ff-af37-bcea2fc09cb3;DE;2016-12-11;Westfalen Druck & Etikett GmbH;;;;WESTFALENDR;;false
+1000111;1000111;0001;2;Hansen Elektro OHG;Hansen Elektro OHG;0125b252-2b6b-509d-a64e-5af334de2382;DE;2009-02-17;Hansen Elektro OHG;;;;HANSEN;;false

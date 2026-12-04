@@ -1,13 +1,16 @@
 {
   "name": "bp-cockpit",
   "version": "0.1.0",
-  "description": "Business Partner Cockpit \u2013 Pflegeantr\u00e4ge mit Freigabe-Workflow vor der Verbuchung nach SAP S/4HANA",
+  "description": "Business Partner Cockpit – Pflegeanträge mit Freigabe-Workflow vor der Verbuchung nach SAP S/4HANA",
   "private": true,
   "engines": {
     "node": ">=22"
   },
   "dependencies": {
-    "@sap/cds": "^10"
+    "@sap/cds": "^10",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4"
   },
   "devDependencies": {
     "@cap-js/cds-test": "^1",
@@ -30,7 +33,7 @@
         "[development]": {
           "kind": "sqlite",
           "credentials": {
-            "url": "db.sqlite"
+            "url": ":memory:"
           }
         },
         "[test]": {
@@ -39,6 +42,10 @@
             "url": ":memory:"
           }
         }
+      },
+      "API_BUSINESS_PARTNER": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_BUSINESS_PARTNER"
       }
     }
   }

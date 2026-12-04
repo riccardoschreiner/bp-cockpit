@@ -17,6 +17,7 @@ Business Partner werden **nicht** direkt in S/4 (Transaktion `BP`) angelegt oder
 | Nummernvergabe | **intern in S/4** → BP-Nummer existiert erst nach dem Verbuchen | Fachentscheidung |
 | Schreibweg nach S/4 | `API_BUSINESS_PARTNER`, hinter einem Adapter gekapselt | [ADR-0002](./docs/adr/0002-schreibweg-s4.md) |
 | Stack | CAP Node.js, SQLite lokal, HANA Cloud, BTP Cloud Foundry, Fiori Elements V4 | [ADR-0001](./docs/adr/0001-stack.md) |
+| S/4-Metadaten | On-Prem-EDMX aus SAP-samples, bis das eigene `$metadata` vorliegt | [ADR-0004](./docs/adr/0004-metadatenquelle.md) |
 
 ## Ordnerstruktur (CAP-Standard)
 
@@ -38,8 +39,18 @@ Konfiguration steht in `package.json` unter `cds` (profilabhängig: `[developmen
 - **Antrags-ID ≠ BP-Nummer.** Wegen interner Nummernvergabe hat ein Anlageantrag bis zum Verbuchen keine BP-Nummer. Der Antrag trägt eine eigene ID; die BP-Nummer wird nach erfolgreichem Verbuchen zurückgeschrieben. Dublettenprüfung darf sich daher nie auf die BP-Nummer stützen.
 - **Statusübergänge an genau einer Stelle.** Erlaubte Übergänge (Entwurf → eingereicht → in Prüfung → freigegeben/abgelehnt → verbucht/fehlerhaft) werden zentral definiert und in den Actions geprüft, nicht in jeder Action einzeln nachgebaut.
 - **4-Augen-Prinzip serverseitig.** „Anforderer ≠ Freigeber" wird in der Action `approve` geprüft, nicht nur über Rollen — ein Benutzer kann Requester **und** Approver sein.
-- **CommonJS + Jest** (siehe [ADR-0003](./docs/adr/0003-commonjs-und-jest.md)). Tests laufen gegen SQLite im Speicher; `test/config.test.js` sichert das ab.
+- **CommonJS + Jest** (siehe [ADR-0003](./docs/adr/0003-commonjs-und-jest.md)). Tests laufen gegen SQLite im Speicher; `test/config.test.js` sichert das ab. Tests, die S/4 brauchen, starten mit `cds.test('serve', 'all', '--with-mocks', '--in-memory')`.
 - **Jede neue Test-Zusicherung muss ohne den Fix rot werden** — einmal mit absichtlich eingebautem Fehler ausprobieren, bevor sie als Absicherung gilt.
+
+## S/4-Mock und Metadaten
+
+- **Metadaten:** `srv/external/API_BUSINESS_PARTNER.edmx` ist die **On-Premise-Fassung** (`OP_API_BUSINESS_PARTNER_SRV`) aus SAPs öffentlichem Repository `SAP-samples/cloud-sdk-js` (Stand des Commits vom 2026-04-01), importiert mit `cds import --as cds`. Welchem S/4-Release sie entspricht, steht nicht in der Datei. Sobald Zugriff auf das eigene System besteht, wird sie durch dessen `$metadata` ersetzt und neu importiert ([ADR-0004](./docs/adr/0004-metadatenquelle.md)).
+- **Mock:** Ohne Zugangsdaten bedient CAP den Service selbst (`cds watch` = `cds serve all --with-mocks`), unter `/odata/v4/api-business-partner`. Die Daten kommen aus `srv/external/data/API_BUSINESS_PARTNER-*.csv` und werden vom Skript nicht erzeugt, sondern liegen als Dateien im Repo.
+- **Testdaten sind fiktiv, aber formal gültig:** IBAN- und USt-IdNr.-Prüfziffern stimmen, Banknamen heißen „Beispielbank …“, SWIFT-Codes beginnen mit `BSPL`. Bewusst enthalten: Dublette über Anschrift (1000101/1000102, Name in Umschrift), Dublette über USt-IdNr. (1000103/1000104), gesperrter Lieferant (1000107), natürliche Person (1000108), Altbestand ohne Bank und USt-IdNr. (1000111), ausländische Lieferanten (AT, NL).
+- **Customizing-Werte im Mock sind Platzhalter** (Buchungskreise 1010/1020, Einkaufsorganisationen 1010/1020, Abstimmkonto 21100000, Zahlungsbedingung 0001, Gruppierung 0001, Rollen FLVN00/FLVN01, Steuertypen DE0/AT0/NL0). Sie folgen gängigen SAP-Standardwerten, sind aber gegen das eigene System abzugleichen, bevor eine Prüfung im Cockpit auf sie baut.
+- **Kein `$expand` über die S/4-Navigationen.** Die V2-Metadaten enthalten keine Fremdschlüssel-Angaben; der Mock verweigert deshalb `to_Supplier` & Co. („has no foreign keys“). Gelesen wird je Teilentität mit Filter auf `BusinessPartner`/`Supplier` — das funktioniert gegen Mock und echtes System gleich, und es gibt nur einen Lesepfad.
+- **Jede CSV-Spalte muss in der EDMX stehen** — `test/s4-mock.test.js` prüft das, weil der Mock unbekannte Spalten sonst still schluckt.
+- **Lokal läuft SQLite im Speicher** (`[development]` und `[test]`): Jeder Neustart von `cds watch` lädt die Testdaten frisch. Anträge, die man im UI anlegt, überleben einen Neustart deshalb nicht — bewusst, solange sich das Modell noch ändert.
 
 ## Typische Kommandos
 

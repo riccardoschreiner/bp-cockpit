@@ -1,0 +1,13 @@
+BusinessPartner;AddressID;Country;PostalCode;CityName;StreetName;HouseNumber;Region;Language;FullName
+1000100;10000100;DE;47533;Kleve;Industriestraße;12;NW;DE;Niederrhein Metallbau Schulte GmbH
+1000101;10000101;DE;42103;Wuppertal;Friedrich-Engels-Allee;88;NW;DE;Müller Präzisionstechnik GmbH
+1000102;10000102;DE;42103;Wuppertal;Friedrich-Engels-Allee;88;NW;DE;Mueller Praezisionstechnik GmbH
+1000103;10000103;DE;27568;Bremerhaven;Am Fischereihafen;3;HB;DE;Nordsee Verpackung AG Werk Bremerhaven
+1000104;10000104;DE;27568;Bremerhaven;Am Fischereihafen 3;;HB;DE;NSV Nordsee Verpackungen
+1000105;10000105;AT;5020;Salzburg;Sterneckstraße;21;05;DE;Alpenfrost Logistik GmbH
+1000106;10000106;NL;2675;Honselersdijk;Kassenweg;14;;EN;Van der Berg Fresh Produce B.V.
+1000107;10000107;DE;44135;Dortmund;Speicherstraße;40;NW;DE;Kühlhaus Emscher GmbH & Co. KG
+1000108;10000108;DE;50667;Köln;Hohe Straße;101;NW;DE;Sabine Krämer
+1000109;10000109;DE;32756;Detmold;Bielefelder Straße;5;NW;DE;Lippe Agrar eG
+1000110;10000110;DE;48143;Münster;Hafenweg;26;NW;DE;Westfalen Druck & Etikett GmbH
+1000111;10000111;DE;24103;Kiel;Holstenstraße;;SH;DE;Hansen Elektro OHG

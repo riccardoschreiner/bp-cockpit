@@ -1,0 +1,11 @@
+BusinessPartner;BankIdentification;BankCountryKey;BankName;IBAN;SWIFTCode;BankAccountHolderName
+1000100;0001;DE;Beispielbank Kleve;DE93370501981234567890;BSPLDEXXXXX;Niederrhein Metallbau Schulte GmbH
+1000101;0001;DE;Beispielbank Wuppertal;DE58330500001000123456;BSPLDEXXXXX;Müller Präzisionstechnik GmbH
+1000102;0001;DE;Beispielbank Wuppertal;DE05330500001000654321;BSPLDEXXXXX;Mueller Praezisionstechnik GmbH
+1000103;0001;DE;Beispielbank Bremerhaven;DE36292500000001234500;BSPLDEXXXXX;Nordsee Verpackung AG Werk Bremerhaven
+1000105;0001;AT;Beispielbank Salzburg;AT983500000012345678;BSPLATXXXXX;Alpenfrost Logistik GmbH
+1000106;0001;NL;Beispielbank Honselersdijk;NL10BSPL0123456789;BSPLNLXXXXX;Van der Berg Fresh Produce B.V.
+1000107;0001;DE;Beispielbank Dortmund;DE02440100460123456789;BSPLDEXXXXX;Kühlhaus Emscher GmbH & Co. KG
+1000108;0001;DE;Beispielbank Köln;DE75370100500987654321;BSPLDEXXXXX;Sabine Krämer
+1000109;0001;DE;Beispielbank Detmold;DE74476501300055667788;BSPLDEXXXXX;Lippe Agrar eG
+1000110;0001;DE;Beispielbank Münster;DE45400501500066778899;BSPLDEXXXXX;Westfalen Druck & Etikett GmbH
