@@ -1,0 +1,5 @@
+ID;request_ID;s4AddressId;street;houseNumber;postalCode;city;country_code;region;language_code;email;phone
+c1000000-0000-4000-8000-000000000001;a1000000-0000-4000-8000-000000000001;;Hafenstraße;7;45356;Essen;DE;NW;de;einkauf@ruhr-kartonagen.example;+49 201 000000
+c1000000-0000-4000-8000-000000000002;a1000000-0000-4000-8000-000000000002;10000101;Friedrich-Engels-Allee;88;42103;Wuppertal;DE;NW;de;;
+c1000000-0000-4000-8000-000000000003;a1000000-0000-4000-8000-000000000003;;Dorfstraße;2;46569;Hünxe;DE;NW;de;info@hof-brinkmann.example;
+c1000000-0000-4000-8000-000000000004;a1000000-0000-4000-8000-000000000004;;Friedrich-Engels-Allee;88;42103;Wuppertal;DE;NW;de;;

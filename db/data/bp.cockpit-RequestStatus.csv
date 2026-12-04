@@ -1,0 +1,8 @@
+code;name;descr;criticality;isFinal
+NEW;Entwurf;Noch nicht eingereicht;0;false
+SUBMITTED;Eingereicht;Wartet auf Prüfung;5;false
+IN_REVIEW;In Prüfung;Wird von einem Freigeber geprüft;2;false
+APPROVED;Freigegeben;Freigegeben, noch nicht nach S/4 verbucht;3;false
+REJECTED;Abgelehnt;Vom Freigeber abgelehnt;1;true
+POSTED;Verbucht;Erfolgreich nach S/4 verbucht;3;true
+FAILED;Fehlerhaft;Verbuchen in S/4 fehlgeschlagen – Meldungen beachten;1;false

@@ -17,6 +17,7 @@ Business Partner werden **nicht** direkt in S/4 (Transaktion `BP`) angelegt oder
 | Nummernvergabe | **intern in S/4** → BP-Nummer existiert erst nach dem Verbuchen | Fachentscheidung |
 | Schreibweg nach S/4 | `API_BUSINESS_PARTNER`, hinter einem Adapter gekapselt | [ADR-0002](./docs/adr/0002-schreibweg-s4.md) |
 | Stack | CAP Node.js, SQLite lokal, HANA Cloud, BTP Cloud Foundry, Fiori Elements V4 | [ADR-0001](./docs/adr/0001-stack.md) |
+| Änderungshistorie | `@cap-js/change-tracking` (Datenbank-Trigger) | [ADR-0005](./docs/adr/0005-aenderungshistorie.md) |
 | S/4-Metadaten | On-Prem-EDMX aus SAP-samples, bis das eigene `$metadata` vorliegt | [ADR-0004](./docs/adr/0004-metadatenquelle.md) |
 
 ## Ordnerstruktur (CAP-Standard)
@@ -41,6 +42,18 @@ Konfiguration steht in `package.json` unter `cds` (profilabhängig: `[developmen
 - **4-Augen-Prinzip serverseitig.** „Anforderer ≠ Freigeber" wird in der Action `approve` geprüft, nicht nur über Rollen — ein Benutzer kann Requester **und** Approver sein.
 - **CommonJS + Jest** (siehe [ADR-0003](./docs/adr/0003-commonjs-und-jest.md)). Tests laufen gegen SQLite im Speicher; `test/config.test.js` sichert das ab. Tests, die S/4 brauchen, starten mit `cds.test('serve', 'all', '--with-mocks', '--in-memory')`.
 - **Jede neue Test-Zusicherung muss ohne den Fix rot werden** — einmal mit absichtlich eingebautem Fehler ausprobieren, bevor sie als Absicherung gilt.
+
+## Datenmodell (Phase 1c)
+
+- **Ein Pflegeantrag = ein Lieferant** (`db/schema.cds`, `ChangeRequests`). Kopf mit Antragsart (`CREATE`/`CHANGE`), Status, Begründung, Workflow-Feldern; die Lieferantendaten hängen als Kompositionen daran: `general` (genau einer), `addresses`, `bankAccounts`, `taxNumbers`, `roles`, `companyCodes`, `purchasingOrgs`. Dazu `postingMessages` für die Antworten aus S/4.
+- **Feldlängen folgen der EDMX** (z. B. Name 1 = 40, IBAN = 34). Ein zu langer Wert wird schon beim Erfassen abgewiesen, nicht erst beim Verbuchen abgeschnitten — `test/datamodel.test.js` prüft das.
+- **Statuswerte sind eine Code-Liste** (`RequestStatus`, Daten in `db/data/`), mit `criticality` für die Einfärbung und `isFinal` für Endzustände. Endzustände sind nur `REJECTED` und `POSTED`; `FAILED` ist bewusst **kein** Endzustand, weil ein an S/4 gescheiterter Antrag nach Korrektur erneut verbucht werden soll. Die erlaubten Übergänge selbst folgen in Phase 1d.
+- **Workflow- und S/4-Felder sind im Service `@readonly`** (Status, Anforderer, Freigeber, BP-Nummer, S/4-Stand, Zeitstempel). Setzen dürfen sie nur die Actions bzw. das Vorbelegen; ein Client, der `status_code: 'POSTED'` mitschickt, wird ignoriert — Test vorhanden.
+- **`s4Snapshot`** hält beim Änderungsantrag den S/4-Stand zum Zeitpunkt des Vorbelegens (JSON). Er ist die Grundlage für die Alt/Neu-Anzeige gegenüber S/4 und für die spätere Konfliktprüfung vor `post`. Das ist etwas anderes als die Änderungshistorie: der Snapshot sagt, *was gegenüber S/4 anders ist*, die Historie, *wer im Antrag was wann geändert hat*.
+- **Änderungshistorie über `@cap-js/change-tracking`** ([ADR-0005](./docs/adr/0005-aenderungshistorie.md)), Annotationen in `db/change-tracking.cds`. Das Plugin arbeitet mit Datenbank-Triggern (SQLite und HANA). Änderungen an Teilbereichen (z. B. IBAN) hängen als `children` am Eintrag des Antrags. **Neues Feld = auch dort `@changelog` ergänzen**, sonst fehlt es in der Historie, ohne dass etwas auffällt.
+- **Bezeichnungen** stehen in `_i18n/i18n.properties` (Deutsch) und werden in `db/labels.cds` zugeordnet — dort und nicht erst in der App, weil die Änderungshistorie sie ebenfalls anzeigt.
+- **Länder, Sprachen, Währungen** kommen aus `@sap/cds-common-content` (ISO-Codes mit Texten) — keine eigenen Listen.
+- **Beispielanträge** in `db/data/` (BPA-000001 bis -000004: Entwurf, eingereicht, freigegeben, abgelehnt als Dublette). Benutzer `alice` (Anforderin) und `bob` (Freigeber) sind CAP-Mock-Benutzer; Rollen dazu kommen in Phase 1d.
 
 ## S/4-Mock und Metadaten
 
